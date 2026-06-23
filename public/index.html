@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking Allocation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="landing-body">
+    <main class="landing-main" aria-labelledby="landing-title">
+      <header class="landing-header fade-up" aria-label="Page Header">
+        <section class="landing-hero" aria-label="Hero">
+          <h1 id="landing-title" class="landing-title">Smart Parking Allocation System</h1>
+        </section>
+        <a class="button ghost-button admin-link landing-admin-button" href="/admin">
+          <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+        </a>
+      </header>
+
+      <section class="panel user-card lookup-panel fade-up" aria-label="User Module">
+        <div class="user-card-header">
+          <span class="section-badge">
+            <i class="fa-solid fa-sparkles"></i>
+            User Module
+          </span>
+          <h2>Check Your Parking Status</h2>
+          <p class="user-subtitle">Enter your registered details to instantly view slot allocation and live parking status.</p>
+        </div>
+
+        <form id="user-status-form" class="stack-form">
+          <label class="field-shell" for="mobileNumber">
+            <i class="fa-solid fa-phone field-icon"></i>
+            <input id="mobileNumber" type="text" name="mobileNumber" placeholder=" " maxlength="15" required />
+            <span class="floating-label">Mobile Number</span>
+          </label>
+
+          <label class="field-shell" for="vehicleNumber">
+            <i class="fa-solid fa-car field-icon"></i>
+            <input id="vehicleNumber" type="text" name="vehicleNumber" placeholder=" " maxlength="20" required />
+            <span class="floating-label">Vehicle Number</span>
+          </label>
+
+          <button id="check-status-button" class="button primary-button cta-button" type="submit">
+            <span id="check-status-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="check-status-label">Check Status</span>
+          </button>
+        </form>
+
+        <div id="user-status-card" class="result-card status-panel is-visible muted-card" aria-live="polite">
+          <div class="status-panel-copy status-panel-copy-idle">
+            <h4>Status will appear here</h4>
+            <p>Enter details to view parking status.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/js/user.js"></script>
+  </body>
+</html>

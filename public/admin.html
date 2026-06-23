@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Smart Parking System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="admin-body admin-auth-active">
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Admin Module</p>
+          <h1>Parking Operations Console</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="button ghost-button" href="/"><i class="fa-solid fa-house"></i> User View</a>
+          <button id="logout-button" class="button accent-button hidden" type="button"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <section id="admin-login-panel" class="panel auth-panel fade-up">
+          <div class="auth-copy">
+            <span class="auth-chip"><i class="fa-solid fa-shield-halved"></i> Secure Access</span>
+            <h2>Admin Login</h2>
+            <p class="auth-subtitle">Sign in to monitor parking operations, billing, live occupancy, and records from one premium dashboard.</p>
+          </div>
+
+          <form id="login-form" class="stack-form auth-form">
+            <label class="auth-field" for="admin-username">
+              <i class="fa-solid fa-user auth-field-icon"></i>
+              <input id="admin-username" type="text" name="username" placeholder=" " autocomplete="username" required />
+              <span class="auth-floating-label">Username</span>
+            </label>
+
+            <label class="auth-field" for="admin-password">
+              <i class="fa-solid fa-lock auth-field-icon"></i>
+              <input id="admin-password" type="password" name="password" placeholder=" " autocomplete="current-password" required />
+              <span class="auth-floating-label">Password</span>
+            </label>
+
+            <button class="button primary-button auth-submit-button" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard</button>
+          </form>
+        </section>
+
+        <section id="admin-dashboard" class="hidden">
+          <div id="admin-alert" class="alert-box hidden"></div>
+
+          <section class="stats-grid rich-stats-grid">
+            <article class="panel stat-card stat-card-total fade-up">
+              <div class="stat-topline">
+                <span>Total Slots</span>
+                <i class="fa-solid fa-square-parking"></i>
+              </div>
+              <strong id="total-slots">0</strong>
+            </article>
+            <article class="panel stat-card stat-card-occupied fade-up">
+              <div class="stat-topline">
+                <span>Occupied Slots</span>
+                <i class="fa-solid fa-car-side"></i>
+              </div>
+              <strong id="occupied-slots">0</strong>
+            </article>
+            <article class="panel stat-card stat-card-available fade-up">
+              <div class="stat-topline">
+                <span>Available Slots</span>
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <strong id="available-slots">0</strong>
+            </article>
+            <article class="panel stat-card stat-card-revenue fade-up">
+              <div class="stat-topline">
+                <span>Today Revenue</span>
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+              </div>
+              <strong id="today-revenue">Rs. 0</strong>
+            </article>
+          </section>
+
+          <section class="admin-grid">
+            <article class="panel fade-up">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Vehicle IN</p>
+                  <h3>Allocate New Slot</h3>
+                </div>
+              </div>
+
+              <form id="vehicle-in-form" class="stack-form">
+                <label>
+                  <span>Mobile Number</span>
+                  <input type="text" name="mobileNumber" placeholder="Enter mobile number" required />
+                </label>
+
+                <label>
+                  <span>Vehicle Number</span>
+                  <input type="text" name="vehicleNumber" placeholder="Enter vehicle number" required />
+                </label>
+
+                <label>
+                  <span>Rate Per Hour</span>
+                  <input type="number" name="ratePerHour" min="1" step="1" placeholder="Enter hourly rate" required />
+                </label>
+
+                <button class="button primary-button" type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Park Vehicle</button>
+              </form>
+            </article>
+
+            <article class="panel fade-up">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Vehicle OUT</p>
+                  <h3>Generate Bill and Exit</h3>
+                </div>
+              </div>
+
+              <form id="vehicle-out-form" class="stack-form">
+                <label>
+                  <span>Vehicle Number</span>
+                  <input type="text" name="vehicleNumber" placeholder="Enter vehicle number" required />
+                </label>
+
+                <label>
+                  <span>Payment Mode</span>
+                  <select name="paymentMode">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                  </select>
+                </label>
+
+                <button class="button accent-button" type="submit"><i class="fa-solid fa-receipt"></i> Complete Exit</button>
+              </form>
+
+              <div id="bill-card" class="result-card hidden"></div>
+            </article>
+          </section>
+
+          <section class="admin-grid secondary-grid dashboard-middle-grid">
+            <article class="panel fade-up">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Live View</p>
+                  <h3>Slot Availability Dashboard</h3>
+                </div>
+                <span id="occupancy-rate" class="pill">0% occupied</span>
+              </div>
+              <div id="slot-grid" class="slot-grid"></div>
+            </article>
+
+            <article class="panel fade-up">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Analytics</p>
+                  <h3>Parking Trend</h3>
+                </div>
+              </div>
+
+              <div class="analytics-stack">
+                <div class="insight-card">
+                  <span>Peak Arrival Hour</span>
+                  <strong id="peak-hour-label">No data yet</strong>
+                </div>
+                <div class="insight-card">
+                  <span>Peak Hour Entries</span>
+                  <strong id="peak-hour-entries">0</strong>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="usage-chart" aria-label="Parking usage chart"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel fade-up">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Search & Filter</p>
+                <h3>Vehicle Records</h3>
+              </div>
+            </div>
+            <form id="records-filter-form" class="filters-grid">
+              <label>
+                <span>Search Vehicle / Mobile</span>
+                <input id="records-search" type="text" name="search" placeholder="Example: TN09AB1234 or 9876543210" />
+              </label>
+              <label>
+                <span>Date Filter</span>
+                <select id="records-date-type" name="dateType">
+                  <option value="all">All Dates</option>
+                  <option value="today">Today</option>
+                  <option value="custom">Custom Date</option>
+                </select>
+              </label>
+              <label>
+                <span>Custom Date</span>
+                <input id="records-date" type="date" name="date" disabled />
+              </label>
+              <label>
+                <span>Record Type</span>
+                <select id="records-status" name="status">
+                  <option value="all">Active + History</option>
+                  <option value="active">Active Parking</option>
+                  <option value="history">History</option>
+                </select>
+              </label>
+              <button class="button primary-button" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Apply Filter</button>
+              <button id="clear-filters-button" class="button ghost-button" type="button"><i class="fa-solid fa-eraser"></i> Clear Filters</button>
+            </form>
+          </section>
+
+          <section class="panel fade-up">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Records</p>
+                <h3>Vehicle Activity Table</h3>
+              </div>
+              <span id="records-count" class="pill">0 records</span>
+            </div>
+            <div class="table-wrap premium-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vehicle No</th>
+                    <th>Mobile No</th>
+                    <th>Slot</th>
+                    <th>Entry Time</th>
+                    <th>Exit Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="records-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>
